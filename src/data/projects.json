@@ -89,6 +89,69 @@
     "improvements": ["Webhook-based payment activation and recovery", "Enforce plan limits and authorization consistently on the backend", "Automated tests for role permissions, applications, and payment flows"]
   },
   {
+    "slug": "huurbaken",
+    "name": "Huurbaken",
+    "category": "Real estate & property acquisition",
+    "discipline": "Full-stack",
+    "featured": true,
+    "type": "Property acquisition demo",
+    "role": "Full-stack development",
+    "year": "2026",
+    "image": "/huurbaken-images/desktop/home.webp",
+    "imageAlt": "Huurbaken homepage with a property introduction and deep-green navigation",
+    "accent": "huurbaken",
+    "summary": "A bilingual property-acquisition demo for owners and administrators.",
+    "evidence": "Dutch and English interfaces, role-specific dashboards, and JWT-protected property workflows.",
+    "overview": "Huurbaken is a property-acquisition demonstration with a Dutch and English public website, an owner workspace, and an administrator dashboard. The Next.js frontend connects to a separate Express API for property inquiries, acquisition statuses, and profile management.",
+    "challenge": "Make a multi-step property inquiry understandable for owners while giving administrators the tools to review submissions and manage acquisition statuses.",
+    "solution": "I built responsive, localized interfaces for sellers and administrators, connected protected server actions to an Express API, and kept ownership and role checks on the backend.",
+    "features": [
+      "Dutch and English interface with responsive desktop and mobile layouts",
+      "Property submission, owner dashboard, and pending-property editing and deletion",
+      "Seller and administrator dashboards with shared profile editing",
+      "Admin acquisition statuses and optional homepage publication for purchased properties",
+      "Offer viewing and accept, reject, and counteroffer controls for eligible versioned offers",
+      "JWT-protected API requests and backend role and ownership checks"
+    ],
+    "stack": ["Next.js", "TypeScript", "React", "Tailwind CSS", "Base UI", "next-intl", "Better Auth", "Express.js", "MongoDB", "jose / JWT"],
+    "github": "https://github.com/imamrakib354/huurbaken-client",
+    "serverGithub": "https://github.com/imamrakib354/huurbaken-server",
+    "demo": "https://huurbaken-client.vercel.app/nl",
+    "screenshots": [
+      { "src": "/huurbaken-images/desktop/home.webp", "width": 1600, "height": 3754, "title": "A clear introduction", "alt": "Huurbaken English homepage introducing the property-acquisition demo", "caption": "The public homepage introduces the process and displays published demo acquisitions." },
+      { "src": "/huurbaken-images/desktop/home-nl.webp", "width": 1600, "height": 3855, "title": "In Dutch", "alt": "Huurbaken homepage in Dutch", "caption": "Dutch and English localization carries through the navigation and public content." },
+      { "src": "/huurbaken-images/desktop/sell-property.webp", "width": 1600, "height": 1537, "title": "Submit a property", "alt": "Huurbaken property inquiry form with property, rental, and contact fields", "caption": "A structured form guides an owner through a property inquiry using demonstration data." },
+      { "src": "/huurbaken-images/desktop/seller-dashboard.webp", "width": 1600, "height": 1000, "title": "Owner workspace", "alt": "Huurbaken seller dashboard showing demonstration properties and their statuses", "caption": "The owner dashboard brings submitted properties and acquisition statuses together." },
+      { "src": "/huurbaken-images/desktop/admin-properties.webp", "width": 1600, "height": 1000, "title": "Review acquisitions", "alt": "Huurbaken administrator property table showing demonstration statuses", "caption": "Administrators can review property records and manage their acquisition statuses." },
+      { "src": "/huurbaken-images/desktop/seller-profile.webp", "width": 1600, "height": 1000, "title": "Shared profiles", "alt": "Huurbaken demo owner profile page", "caption": "Seller and administrator workspaces share a profile-editing experience." },
+      { "src": "/huurbaken-images/mobile/home.webp", "width": 390, "height": 5207, "title": "On mobile", "alt": "Huurbaken homepage adapted to a mobile screen", "caption": "The public experience adapts to smaller screens while retaining the same visual identity." }
+    ],
+    "architecture": {
+      "title": "A localized experience with protected workflows.",
+      "description": "The Next.js application handles localization, authentication, and server actions; a separate Express API manages property and profile data.",
+      "nodes": [
+        { "label": "01 / EXPERIENCE", "title": "Next.js + next-intl", "detail": "Dutch and English public pages and responsive seller and admin dashboards." },
+        { "label": "02 / IDENTITY", "title": "Better Auth + JWT", "detail": "Sessions and JWTs support protected server-to-API requests." },
+        { "label": "03 / API", "title": "Express + jose", "detail": "JWT verification, role checks, property ownership, and acquisition endpoints." },
+        { "label": "04 / DATA", "title": "MongoDB", "detail": "Property and user records, with a shared frontend authentication connection per warm instance." }
+      ],
+      "note": "The connection code invalidates failed or closed clients and rebuilds the authentication adapter on recovery; production recovery has not been independently verified."
+    },
+    "workflow": [
+      { "title": "Submit", "detail": "A signed-in seller submits a property inquiry and can manage eligible pending submissions." },
+      { "title": "Review", "detail": "An administrator reviews properties and updates acquisition statuses." },
+      { "title": "Respond", "detail": "Eligible offers can be viewed and answered through accept, reject, or counteroffer controls. Accepting an offer does not complete a purchase." },
+      { "title": "Publish", "detail": "An administrator can mark a property purchased and choose whether to publish it on the homepage." }
+    ],
+    "decisions": [
+      { "title": "Check ownership at the API", "choice": "Protected requests carry a JWT; the Express API verifies identity and checks the seller ID and property status for owner mutations.", "reason": "A dashboard should not be the only barrier between an owner and someone else's records.", "tradeoff": "Permissions and ownership need to remain consistent across every endpoint." },
+      { "title": "Version offer responses", "choice": "The implemented offer-response flow sends the displayed offer version and checks ownership, pending status, and version before saving.", "reason": "A stale or already answered offer should not silently overwrite a newer response.", "tradeoff": "Authenticated end-to-end response persistence has not been independently verified against the deployed applications." },
+      { "title": "Share and recover connections", "choice": "Reuse a MongoDB connection promise per warm instance and rebuild the authentication adapter after a failed or closed connection.", "reason": "Sharing a healthy pool avoids creating a new client for every authentication request.", "tradeoff": "Application recovery cannot fix invalid credentials or a database outage, and production recovery has not been independently verified." }
+    ],
+    "lessons": ["Designing localized, role-specific property workflows", "Separating authentication from ownership checks", "Handling shared database connections across application requests"],
+    "improvements": ["Verify offer-response persistence end to end against deployed services", "Validate production connection recovery and monitoring", "Expand automated coverage of authorization and property workflows"]
+  },
+  {
     "slug": "book-nook",
     "name": "Book Nook",
     "category": "Community & reading",

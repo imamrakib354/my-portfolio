@@ -1,4 +1,5 @@
 const themes = {
+  huurbaken: { background: "#0b3d3b", accent: "#a8e6cf", glow: "#1c6157" },
   blue: { background: "#172b4d", accent: "#a9c8ff", glow: "#2454a6" },
   emerald: { background: "#102c25", accent: "#b3dfbe", glow: "#235a43" },
   green: { background: "#172b26", accent: "#b9dec7", glow: "#315a44" },
