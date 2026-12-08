@@ -27,7 +27,7 @@
     "stack": ["Next.js", "TypeScript", "React", "Express.js", "MongoDB", "Better Auth", "Stripe", "Tailwind CSS", "Base UI"],
     "github": "https://github.com/imamrakib354/Mentor-Lagbe-Client",
     "serverGithub": "https://github.com/imamrakib354/Mentor-Lagbe-Server",
-    "demo": "https://mentor-lagbe-client-one.vercel.app/",
+    "demo": "https://mentorlagbeimam.vercel.app/",
     "screenshots": [
       { "src": "/MentorLagbeImages/HomePage.png", "width": 1900, "height": 4801, "title": "Meet MentorLagbe", "alt": "MentorLagbe homepage with featured tuitions, pricing, and an introduction to the platform", "caption": "The homepage introduces the marketplace, highlights tuition opportunities, and explains how students and tutors can get started." },
       { "src": "/MentorLagbeImages/browseTuitions.png", "width": 1900, "height": 2595, "title": "Find a tuition", "alt": "MentorLagbe tuition browsing page with search and listings", "caption": "Students can explore tuition listings and narrow their search to find a suitable learning opportunity." },
@@ -116,7 +116,7 @@
     "stack": ["Next.js", "TypeScript", "React", "Tailwind CSS", "Base UI", "next-intl", "Better Auth", "Express.js", "MongoDB", "jose / JWT"],
     "github": "https://github.com/imamrakib354/huurbaken-client",
     "serverGithub": "https://github.com/imamrakib354/huurbaken-server",
-    "demo": "https://huurbaken-client.vercel.app/nl",
+    "demo": "https://huurbakenimam.vercel.app/nl",
     "screenshots": [
       { "src": "/huurbaken-images/desktop/home.webp", "width": 1600, "height": 3754, "title": "A clear introduction", "alt": "Huurbaken English homepage introducing the property-acquisition demo", "caption": "The public homepage introduces the process and displays published demo acquisitions." },
       { "src": "/huurbaken-images/desktop/home-nl.webp", "width": 1600, "height": 3855, "title": "In Dutch", "alt": "Huurbaken homepage in Dutch", "caption": "Dutch and English localization carries through the navigation and public content." },
@@ -179,7 +179,7 @@
     "stack": ["Next.js", "TypeScript", "Express.js", "MongoDB", "Better Auth", "JWT / jose", "Tailwind CSS", "shadcn/ui"],
     "github": "https://github.com/imamrakib354/book-nook-client",
     "serverGithub": "https://github.com/imamrakib354/book-nook-server",
-    "demo": "https://book-nook-client-ten.vercel.app/",
+    "demo": "https://booknookimam.vercel.app/",
     "screenshots": [
       { "src": "/projects/book-nook/home.webp", "width": 1600, "height": 3187, "title": "The community library", "alt": "Book Nook homepage showing its hero, new arrivals, borrowing guide, and categories", "caption": "A forest-green and gold interface introduces the library, highlights recent books, and explains how sharing works." },
       { "src": "/projects/book-nook/catalog.webp", "width": 1600, "height": 5304, "title": "Discover a book", "alt": "Book Nook catalog with search controls and book cards", "caption": "Search, category filters, and sorting help readers move from a large catalog to a book they want to borrow." },

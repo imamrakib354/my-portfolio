@@ -30,7 +30,7 @@ The homepage showcase displays the first three projects marked `featured: true`:
 
 MentorLagbe, Huurbaken, Book Nook, Bazar Dor, and FitLog use the shared `/projects/[slug]` template. Screenshot, architecture, decision, and reflection sections are optional, so earlier work can use the shorter overview template.
 
-Huurbaken is a Dutch/English property-acquisition demo with seller and administrator dashboards. Its case study covers protected property workflows, offer-response interfaces, and MongoDB connection handling. Accepting an offer does not complete a purchase, and deployed end-to-end offer-response persistence has not been independently verified. [Live demo](https://huurbaken-client.vercel.app/nl) · [Frontend](https://github.com/imamrakib354/huurbaken-client) · [Backend](https://github.com/imamrakib354/huurbaken-server).
+Huurbaken is a Dutch/English property-acquisition demo with seller and administrator dashboards. Its case study covers protected property workflows, offer-response interfaces, and MongoDB connection handling. Accepting an offer does not complete a purchase, and deployed end-to-end offer-response persistence has not been independently verified. [Live demo](https://huurbakenimam.vercel.app/nl) · [Frontend](https://github.com/imamrakib354/huurbaken-client) · [Backend](https://github.com/imamrakib354/huurbaken-server).
 
 Each screenshot includes a public `src`, intrinsic `width` and `height`, `title`, descriptive `alt`, and a `caption`. Previews crop the image; the accessible dialog provides full-image scrolling, zoom, previous/next controls, arrow-key navigation, Escape dismissal, and native focus containment.
 
