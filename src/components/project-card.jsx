@@ -10,7 +10,6 @@ export default function ProjectCard({ project, number }) {
         <div className="relative aspect-[1.5] overflow-hidden rounded-t-lg border border-b-0 border-white/15 shadow-lg">
           <Image src={project.image} alt={project.imageAlt} fill sizes="(max-width: 700px) 90vw, (max-width: 1050px) 45vw, 600px" className="object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-[1.025]" />
         </div>
-        <span className="absolute right-7 bottom-4 grid size-10 place-items-center rounded-full border border-white/25 bg-[#090e18]/90 text-white backdrop-blur transition-colors group-hover:bg-[#c7ff76] group-hover:text-[#090e18]"><ArrowIcon diagonal width={18} height={18} /></span>
       </Link>
       <div className="p-6 sm:p-7">
         <div className="flex justify-between gap-2 font-mono text-[10px] tracking-wider text-[#8f9fb7]"><span>{String(number).padStart(2, "0")} / {project.discipline?.toUpperCase() || project.category.toUpperCase()}</span><span>{project.year}</span></div>
