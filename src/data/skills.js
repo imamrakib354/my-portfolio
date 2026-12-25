@@ -5,6 +5,7 @@ export const skillGroups = [
     description: "Responsive interfaces, reusable components, and state that stays in sync across an application.",
     skills: ["React", "Next.js", "JavaScript", "TypeScript", "HTML & CSS", "Tailwind CSS", "next-intl"],
     evidence: [
+      { project: "pixelmart", name: "PixelMart", text: "Built the marketplace, checkout, and buyer, seller, and admin dashboards with Next.js, TypeScript, and Tailwind CSS." },
       { project: "mentor-lagbe", name: "MentorLagbe", text: "Built tuition discovery, pricing, and role-specific dashboards with Next.js and TypeScript." },
       { project: "huurbaken", name: "Huurbaken", text: "Created responsive Dutch and English property pages and role-specific dashboards with Next.js and next-intl." },
       { project: "book-nook", name: "Book Nook", text: "Created a book catalog, borrowing views, and responsive reader dashboards." },
@@ -17,8 +18,9 @@ export const skillGroups = [
     title: "Backend & data",
     label: "THE SYSTEMS BEHIND THE SCREEN",
     description: "APIs and database operations that connect interface actions to real application behavior.",
-    skills: ["Node.js", "Express.js", "MongoDB", "REST APIs", "CRUD operations"],
+    skills: ["Node.js", "Express.js", "MongoDB", "REST APIs", "CRUD operations", "Transactions", "Aggregation", "Stripe", "SSLCommerz", "Gemini API"],
     evidence: [
+      { project: "pixelmart", name: "PixelMart", text: "Built an Express API with MongoDB transactions, aggregation reports, verified payments, and Gemini product search." },
       { project: "mentor-lagbe", name: "MentorLagbe", text: "Connected role-based marketplace workflows to an Express API and verified Stripe Checkout payments on the server." },
       { project: "huurbaken", name: "Huurbaken", text: "Built property workflows with an Express API, MongoDB, and owner-scoped operations." },
       { project: "book-nook", name: "Book Nook", text: "Built book-management and borrowing endpoints in Express, backed by MongoDB collections." },
@@ -28,8 +30,9 @@ export const skillGroups = [
     title: "Authentication",
     label: "IDENTITY, ACCESS & OWNERSHIP",
     description: "Learning to separate who a user is from what that user is allowed to read or change.",
-    skills: ["Better Auth", "JWT", "JWKS / jose", "OAuth integration", "Protected routes", "Ownership checks"],
+    skills: ["Better Auth", "JWT", "JWKS / jose", "OAuth integration", "Protected routes", "Role-based access", "Ownership checks"],
     evidence: [
+      { project: "pixelmart", name: "PixelMart", text: "Verified Better Auth JWTs through JWKS in a separate API, then checked the current role, account status, and ownership." },
       { project: "mentor-lagbe", name: "MentorLagbe", text: "Used Better Auth for sign-in and role-specific marketplace access." },
       { project: "huurbaken", name: "Huurbaken", text: "Protected API requests with Better Auth JWTs and verified roles and property ownership on the backend." },
       { project: "book-nook", name: "Book Nook", text: "Verified bearer JWTs using JWKS, issuer, and audience checks; scoped book mutations to the owner." },
@@ -39,8 +42,9 @@ export const skillGroups = [
     title: "Tools & workflow",
     label: "FROM LOCAL DEVELOPMENT TO LIVE",
     description: "Version control, deployment, and an iterative approach: build it, understand it, improve it.",
-    skills: ["Git", "GitHub", "Vercel", "Browser DevTools"],
+    skills: ["Git", "GitHub", "Vercel", "Netlify", "Browser DevTools"],
     evidence: [
+      { project: "pixelmart", name: "PixelMart", text: "Maintained separate client and server repositories and deployed both applications to Netlify." },
       { project: "mentor-lagbe", name: "MentorLagbe", text: "Maintained separate client and server repositories and deployed the marketplace frontend." },
       { project: "huurbaken", name: "Huurbaken", text: "Maintained separate frontend and backend repositories and deployed the property-acquisition demo." },
       { project: "book-nook", name: "Book Nook", text: "Maintained separate frontend and backend repositories and connected their Vercel deployments." },

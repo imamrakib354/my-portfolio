@@ -1,5 +1,95 @@
 [
   {
+    "slug": "pixelmart",
+    "name": "PixelMart",
+    "category": "Digital commerce",
+    "discipline": "Full-stack",
+    "featured": true,
+    "type": "Multi-vendor marketplace",
+    "role": "Frontend & backend development",
+    "year": "2026",
+    "image": "/projects/pixelmart/cover.webp",
+    "imageAlt": "PixelMart homepage with a search box for describing a product and floating digital product previews",
+    "accent": "teal",
+    "summary": "A multi-vendor marketplace for digital products, with AI search and verified payments.",
+    "evidence": "Buyer, seller, and admin dashboards, two verified payment gateways in test mode, private file delivery, and Gemini product search.",
+    "overview": "PixelMart is a marketplace where creators sell digital files such as UI kits, templates, source code, and e-books. I built the Next.js and TypeScript frontend and a separate Express REST API with MongoDB. Buyers discover, purchase, and download products; sellers publish and follow their sales; administrators approve sellers and products and monitor the platform.",
+    "challenge": "Nothing is shipped when a file is sold, so the difficult parts are trust and access: a payment has to be real, a file must reach only the person who bought it, and every sale has to be divided correctly between the seller and the platform.",
+    "solution": "I kept every business rule in the Express API. It confirms each payment with the gateway, saves the result in one MongoDB transaction, and checks the purchase again before streaming a private file. Product search uses Gemini on top of real catalogue results, with a rule-based search ready when the AI is unavailable.",
+    "features": [
+      "Describe a product in plain words with AI search, or use keyword search, filters, and sorting",
+      "Cart, checkout, and order history with Stripe and SSLCommerz in test mode",
+      "Private downloads released only after a verified purchase",
+      "Seller applications, product submission, sales analytics, and earning statements",
+      "Admin approval of sellers and products, with user, order, payment, and review management",
+      "Reviews from verified buyers, an AI-assisted Help Center, and light/dark themes"
+    ],
+    "stack": ["Next.js", "TypeScript", "Express.js", "MongoDB", "React", "Better Auth", "JWT / jose", "Stripe", "SSLCommerz", "Google Gemini API", "Supabase Storage", "Tailwind CSS", "shadcn/ui"],
+    "github": "https://github.com/imamrakib354/PixelMart-Client",
+    "serverGithub": "https://github.com/imamrakib354/PixelMart-Server",
+    "demo": "https://pixelmart-client.netlify.app/",
+    "screenshots": [
+      { "src": "/projects/pixelmart/home.webp", "width": 1440, "height": 6871, "title": "Start with an idea", "alt": "PixelMart homepage with search, featured and trending products, reviews, and creators", "caption": "The homepage opens with a search box where visitors describe what they need, followed by featured, trending, and new products." },
+      { "src": "/projects/pixelmart/explore.webp", "width": 1440, "height": 2929, "title": "Explore products", "alt": "PixelMart product catalogue with categories, filters, and product cards", "caption": "Categories, price, rating, file type, and sorting help buyers narrow the catalogue." },
+      { "src": "/projects/pixelmart/product.webp", "width": 1440, "height": 2233, "title": "Product details", "alt": "PixelMart product page with a gallery, price, file details, and description", "caption": "Each product shows its gallery, file details, seller, and what the buyer receives before paying." },
+      { "src": "/projects/pixelmart/checkout.webp", "width": 1440, "height": 1281, "title": "Secure checkout", "alt": "PixelMart checkout with Stripe and SSLCommerz options and an order summary", "caption": "Buyers choose Stripe or SSLCommerz. Both gateways run in test mode, and the API verifies every payment." },
+      { "src": "/projects/pixelmart/purchases.webp", "width": 1440, "height": 1148, "title": "Buyer purchases", "alt": "PixelMart purchases table with demo orders, payment statuses, and order statuses", "caption": "Orders, payment statuses, receipts, and downloads stay together in the buyer dashboard." },
+      { "src": "/projects/pixelmart/seller.webp", "width": 1440, "height": 1707, "title": "Seller workspace", "alt": "PixelMart seller dashboard with a sales chart, product statuses, and best-selling products", "caption": "Sellers follow net earnings, units sold, ratings, and product approval from one overview." },
+      { "src": "/projects/pixelmart/admin.webp", "width": 1440, "height": 1422, "title": "Admin overview", "alt": "PixelMart admin dashboard with revenue, pending approvals, registrations, and product categories", "caption": "Administrators see revenue, pending approvals, and marketplace activity calculated from demo data." },
+      { "src": "/projects/pixelmart/help.webp", "width": 1440, "height": 1647, "title": "Help Center", "alt": "PixelMart Help Center with an AI question box and common questions", "caption": "Visitors can ask a question in their own words or read the common answers." }
+    ],
+    "architecture": {
+      "title": "Two applications. One source of rules.",
+      "description": "The Next.js application handles the interface and sign-in; a separate Express API owns access control, orders, payments, file delivery, reporting, and AI search.",
+      "nodes": [
+        { "label": "01 / EXPERIENCE", "title": "Next.js + TypeScript", "detail": "Public marketplace, checkout, and buyer, seller, and admin dashboards." },
+        { "label": "02 / IDENTITY", "title": "Better Auth + JWKS", "detail": "Short-lived JWTs that the API verifies with public keys before loading the current user." },
+        { "label": "03 / API", "title": "Express + MongoDB", "detail": "Feature modules for products, orders, payments, and reviews, with transactions and aggregation reports." },
+        { "label": "04 / SERVICES", "title": "Payments, files & AI", "detail": "Stripe and SSLCommerz in test mode, private Supabase Storage, and the Gemini API." }
+      ],
+      "note": "Payments run in test mode only: the API refuses live gateway credentials, so no real money can move."
+    },
+    "workflow": [
+      { "title": "Publish", "detail": "An approved seller submits a product with images and a private file; it stays pending until an administrator approves it." },
+      { "title": "Discover", "detail": "Buyers describe what they need or search by keyword, then narrow results by category, price, rating, and file type." },
+      { "title": "Purchase", "detail": "The buyer pays through Stripe or SSLCommerz in test mode, and the API confirms the payment with the gateway." },
+      { "title": "Download", "detail": "The API checks the purchase and streams the private file; the buyer can then leave a review." }
+    ],
+    "technicalFlows": [
+      {
+        "title": "From payment to download",
+        "label": "PAYMENTS / DATA INTEGRITY",
+        "description": "How a purchase is confirmed once, even when a gateway sends the same message again.",
+        "steps": [
+          { "title": "Reserve the order", "detail": "The API calculates the price itself and saves the order and payment together. A partial unique index blocks a second open order for the same product." },
+          { "title": "Confirm the payment", "detail": "Stripe webhooks are checked by signature, and SSLCommerz payments are validated with the gateway. A browser redirect alone proves nothing." },
+          { "title": "Save it once", "detail": "One MongoDB transaction updates the payment, order, sales counts, and cart. A repeated webhook no longer matches the update filter, so a sale is counted once." },
+          { "title": "Deliver the file", "detail": "The API confirms the purchase, opens the private file with a signed link that stays on the server, and streams it to the buyer." }
+        ],
+        "note": "If a late payment conflicts with a newer order, it is marked for manual review instead of being completed automatically."
+      },
+      {
+        "title": "Search in your own words",
+        "label": "AI / PRODUCT SEARCH",
+        "description": "Gemini helps choose products, but only from results the marketplace really has.",
+        "steps": [
+          { "title": "Describe the need", "detail": "A visitor writes something like a landing page template under a budget. Messages containing personal or payment details are refused before they reach Gemini." },
+          { "title": "Call the search tool", "detail": "Gemini requests a product search through function calling, and the API validates the arguments before querying MongoDB." },
+          { "title": "Choose and explain", "detail": "Gemini returns structured output with product IDs and reasons. IDs that were not in the search results are removed." },
+          { "title": "Fall back safely", "detail": "If the main model fails, a second model is tried; after that, a rule-based search answers instead." }
+        ],
+        "note": "The Gemini key and every AI request stay on the server. The AI can search products but cannot create, change, or delete records."
+      }
+    ],
+    "decisions": [
+      { "title": "Finish a purchase in one transaction", "choice": "Update the payment, order, sales counts, and cart in a single MongoDB transaction, using a conditional status update.", "reason": "Webhooks can arrive twice or fail halfway, and a paid order must never be left partly saved.", "tradeoff": "Transactions need a replica set, and gateway calls have to stay outside them." },
+      { "title": "Keep permissions in the database", "choice": "Use the JWT to identify a user, then load the current role and account status from MongoDB on each protected request.", "reason": "Blocking an account or changing a role should apply to the next request, not when a token expires.", "tradeoff": "Every protected request costs an extra database read." },
+      { "title": "Never depend on the AI alone", "choice": "Validate what Gemini asks for and returns, then fall back to a second model and a rule-based search.", "reason": "A model can be slow, unavailable, or wrong, and visitors should still find products.", "tradeoff": "There are more paths to maintain, and the rule-based search understands less of a natural sentence." }
+    ],
+    "lessons": ["Designing payments that stay correct when messages repeat", "Sharing identity safely between two separately deployed applications", "Using an AI model as a helper around validated, real data"],
+    "improvements": ["Automated tests for the purchase flow and role permissions", "Password reset and email notifications", "Refunds, seller payouts, and a wishlist"]
+  },
+  {
     "slug": "mentor-lagbe",
     "name": "MentorLagbe",
     "category": "Education & mentorship",

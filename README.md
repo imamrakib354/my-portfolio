@@ -24,11 +24,13 @@ npm start
 - `src/data/skills.js`: skill groups and links to supporting project work.
 - `src/app/`: Home, About, Education, Skills, Projects, project details, and Connect pages.
 
-The homepage showcase displays the first three projects marked `featured: true`: MentorLagbe, Huurbaken, and Book Nook. The console uses the same project data for its count and lead project.
+The homepage showcase displays the first three projects marked `featured: true`: PixelMart, MentorLagbe, and Huurbaken. The console uses the same project data for its count and lead project.
 
 ### Case studies
 
-MentorLagbe, Huurbaken, Book Nook, Bazar Dor, and FitLog use the shared `/projects/[slug]` template. Screenshot, architecture, decision, and reflection sections are optional, so earlier work can use the shorter overview template.
+PixelMart, MentorLagbe, Huurbaken, Book Nook, Bazar Dor, and FitLog use the shared `/projects/[slug]` template. Screenshot, architecture, decision, and reflection sections are optional, so earlier work can use the shorter overview template.
+
+PixelMart is a multi-vendor marketplace for digital products with buyer, seller, and administrator dashboards. Its case study covers verified payments, MongoDB transactions, private file delivery, and Gemini product search with a fallback. Payments run in test mode only. [Live demo](https://pixelmart-client.netlify.app/) · [Frontend](https://github.com/imamrakib354/PixelMart-Client) · [Backend](https://github.com/imamrakib354/PixelMart-Server).
 
 Huurbaken is a Dutch/English property-acquisition demo with seller and administrator dashboards. Its case study covers protected property workflows, offer-response interfaces, and MongoDB connection handling. Accepting an offer does not complete a purchase, and deployed end-to-end offer-response persistence has not been independently verified. [Live demo](https://huurbakenimam.vercel.app/nl) · [Frontend](https://github.com/imamrakib354/huurbaken-client) · [Backend](https://github.com/imamrakib354/huurbaken-server).
 
